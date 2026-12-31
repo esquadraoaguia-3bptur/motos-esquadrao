@@ -1,0 +1,9 @@
+// guarda só as telas do aplicativo. Os dados nunca passam por aqui
+const V='motos-1',F=['./','index.html','estilo.css','regras.js','app.js','pdf.js','config.js','lib-supabase.js','lib-jspdf.js','ste.woff2','brasao.webp','pmma.webp','cptur.webp','aguia.webp','raj.png','icone-192.png','manifest.webmanifest'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('motos-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url),b=new URL('./',self.location).pathname;if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(b)||!(u.pathname===b||F.includes(u.pathname.slice(b.length))))return;
+  e.respondWith((async()=>{const c=await caches.open(V);const g=await c.match(e.request,{ignoreSearch:true});try{const t=new AbortController(),i=g&&setTimeout(()=>t.abort(),3500);const r=await fetch(e.request,{signal:t.signal,cache:'no-cache'});clearTimeout(i);if(r.ok)c.put(e.request,r.clone());return r.ok||!g?r:g}catch(x){if(g)return g;throw x}})())});
+// aviso da passagem de serviço: texto fixo
+self.addEventListener('push',e=>{e.waitUntil(self.registration.showNotification('Passagem de serviço',{body:'Quem sai: devolva a moto com KM, combustível e avarias. Quem entra: faça o check-in antes de sair.',icon:'icone-192.png',tag:'passagem',data:'./?passagem'}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{const L=await clients.matchAll({type:'window'});const c=L.find(x=>x.url.startsWith(self.registration.scope));if(c){await c.focus();c.postMessage('passagem')}else await clients.openWindow('./?passagem')})())});
