@@ -21,7 +21,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 small,.no{color:var(--mu);font-size:14.5px}.no{margin-top:8px}.no.er{color:var(--v)}
 .s-v{color:var(--v)}.s-p{color:var(--a)}.s-o{color:var(--o)}.s-q,.s-n{color:var(--mu)}
 .ba{display:block;height:6px;border-radius:3px;background:var(--p2);margin:6px 0 4px;overflow:hidden}.ba u{display:block;height:100%;background:var(--o)}.ba.v u{background:var(--v)}.ba.p u{background:var(--a)}.ba.cl u{background:var(--ink)}
-.li{display:block;width:100%;min-height:52px;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:11px 0}.li b{display:block;font-weight:600}.li small{display:block}.li .r{float:right;margin-left:10px;color:var(--mu)}
+.li{display:block;width:100%;min-height:52px;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:11px 0}.li b{display:flow-root;font-weight:600}.li small{display:block}.li .r{float:right;margin-left:10px;color:var(--mu)}
 div.li{min-height:0}.gr{border-radius:14px;background:var(--p);padding:2px 16px;margin-bottom:10px}.gr .li:last-child{border:0}
 .fo{position:fixed;inset:0;z-index:10;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--bg)}
 .fo header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;background:#121315;border-bottom:1px solid var(--ln);padding:calc(6px + env(safe-area-inset-top)) 8px 6px}.fo header button{border:0;background:none;width:48px;height:48px;flex:none}.fo header svg{width:24px;height:24px}
