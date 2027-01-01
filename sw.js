@@ -1,5 +1,5 @@
 // guarda só as telas do aplicativo. Os dados nunca passam por aqui
-const V='motos-12',F=['./','index.html','estilo.css','regras.js','app.js','pdf.js','config.js','lib-supabase.js','lib-jspdf.js','ste.woff2','brasao.webp','pmma.webp','cptur.webp','aguia.webp','raj.png','icone-192.png','manifest.webmanifest'];
+const V='motos-13',F=['./','index.html','estilo.css','regras.js','app.js','pdf.js','config.js','lib-supabase.js','lib-jspdf.js','ste.woff2','brasao.webp','pmma.webp','cptur.webp','aguia.webp','raj.png','icone-192.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('motos-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url),b=new URL('./',self.location).pathname;if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(b)||!(u.pathname===b||F.includes(u.pathname.slice(b.length))))return;
