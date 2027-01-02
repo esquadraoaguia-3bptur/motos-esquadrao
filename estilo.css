@@ -55,3 +55,5 @@ dialog{border:0;border-radius:16px;background:var(--p);color:var(--ink);width:mi
 .qn{margin-top:10px}.qn .li{display:flex;gap:14px;align-items:baseline}.qn .li b{font:700 20px/1.2 Ste,system-ui;min-width:28px}.or{text-align:center}.or img{width:150px;height:auto;margin:0 auto 18px;display:block}.or p{font-size:18px;line-height:1.6}.or .ti{margin:32px 0 10px}
 [data-op=df]{gap:6px}[data-op=df] button{padding:8px 11px}
 .esc small,.esc b{display:block}.esc b{margin-top:2px}
+.kmc{position:relative;display:block}.kmc>input{padding-right:56px}.cam{position:absolute;right:1px;top:1px;bottom:1px;width:50px;margin:0;display:grid;place-items:center;cursor:pointer}.cam svg{width:25px;height:25px}.cam:focus-within{outline:3px solid #8ab4f8;border-radius:10px}.fkm{display:grid;place-items:center;background:#000;border-radius:11px;overflow:hidden}.fkm canvas{display:block;max-width:100%;max-height:62vh;touch-action:none;cursor:crosshair}.rec{display:block;width:100%;max-height:110px;object-fit:contain;background:#000;border-radius:11px}
+.fkm{margin-top:12px}.ac label.b{margin:0;display:grid;place-items:center;position:relative}.fo .ac{scroll-margin-bottom:16px}
